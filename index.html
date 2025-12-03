@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Portfólio</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Fontes -->
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&display=swap" rel="stylesheet">
+  <style>
+    body {
+      font-family: 'Inter', sans-serif;
+    }
+  </style>
+</head>
+
+<body class="bg-gray-950 text-gray-100">
+
+  <!-- Header -->
+  <header class="sticky top-0 bg-gray-950/90 backdrop-blur border-b border-gray-800 z-50">
+    <div class="max-w-6xl mx-auto flex justify-between items-center px-6 py-4">
+      <h1 class="text-2xl font-extrabold text-cyan-400">Leandro<span class="text-purple-500">Belchor</span></h1>
+
+      <!-- Menu Desktop -->
+      <nav class="hidden md:flex gap-8 text-sm font-semibold">
+        <a href="#about" class="hover:text-cyan-400">Sobre</a>
+        <a href="#projects" class="hover:text-cyan-400">Projetos</a>
+        <a href="#skills" class="hover:text-cyan-400">Skills</a>
+        <a href="#contact" class="hover:text-cyan-400">Contato</a>
+      </nav>
+
+      <!-- Botão Hamburguer -->
+      <button id="menu-btn" class="md:hidden flex flex-col gap-1.5">
+        <span class="w-7 h-0.5 bg-white transition-all duration-300"></span>
+        <span class="w-7 h-0.5 bg-white transition-all duration-300"></span>
+        <span class="w-7 h-0.5 bg-white transition-all duration-300"></span>
+      </button>
+    </div>
+
+    <!-- Menu Mobile -->
+    <div id="mobile-menu" class="hidden md:hidden flex-col bg-gray-900 border-t border-gray-800 text-center py-6 space-y-6 font-semibold">
+      <a href="#about" class="block hover:text-cyan-400">Sobre</a>
+      <a href="#projects" class="block hover:text-cyan-400">Projetos</a>
+      <a href="#skills" class="block hover:text-cyan-400">Skills</a>
+      <a href="#contact" class="block hover:text-cyan-400">Contato</a>
+    </div>
+  </header>
+
+  <!-- Script Hamburguer -->
+  <script>
+    const menuBtn = document.getElementById('menu-btn');
+    const mobileMenu = document.getElementById('mobile-menu');
+    const spans = menuBtn.querySelectorAll("span");
+
+    menuBtn.addEventListener('click', () => {
+      mobileMenu.classList.toggle('hidden');
+      // animação hamburguer → X
+      spans[0].classList.toggle("rotate-45");
+      spans[0].classList.toggle("translate-y-2");
+      spans[1].classList.toggle("opacity-0");
+      spans[2].classList.toggle("-rotate-45");
+      spans[2].classList.toggle("-translate-y-2");
+    });
+  </script>
+
+  <!-- Hero -->
+  <section class="text-center py-28 px-6 bg-gradient-to-b from-gray-950 via-gray-900 to-gray-950">
+    <h2 class="text-4xl md:text-6xl font-extrabold leading-tight mb-4">
+      Olá, sou <span class="text-cyan-400">Leandro Belchior</span>
+    </h2>
+    <p class="text-lg text-gray-400 max-w-2xl mx-auto">
+      Desenvolvedor Full-Stack focado afinidade ao desenvolvimento Back-End, clean code, <span class="text-purple-400 font-semibold">resolução de problemas </span> e tecnologias Back-End.
+    </p>
+    <div class="mt-8 flex justify-center gap-6">
+      <a href="#projects" class="bg-cyan-500 hover:bg-cyan-400 text-white px-6 py-3 rounded-lg font-semibold shadow-lg shadow-cyan-500/30">
+        Ver Projetos
+      </a>
+      <a href="#contact" class="border border-cyan-500 text-cyan-400 hover:bg-cyan-500 hover:text-white px-6 py-3 rounded-lg font-semibold">
+        Contato
+      </a>
+    </div>
+  </section>
+
+  <!-- Sobre -->
+  <section id="about" class="py-20 px-6 max-w-5xl mx-auto text-center">
+    <h2 class="text-3xl font-bold mb-6 text-cyan-400">Sobre Mim</h2>
+    <p class="text-gray-300 max-w-3xl mx-auto">
+      Sou um desenvolvedor apaixonado por tecnologia, sempre em busca de aprender e aplicar as melhores práticas no desenvolvimento.
+      Adoro colocar as minhas ideias em pratica de forma intuitivas e funcionais que fazem a diferença para nos softwares.
+    </p>
+  </section>
+
+  <!-- Projetos -->
+  <section id="projects" class="py-20 px-6 bg-gray-900">
+    <div class="max-w-6xl mx-auto text-center">
+      <h2 class="text-3xl font-bold mb-12 text-cyan-400">Projetos</h2>
+      <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+
+        <!-- Card -->
+        <div class="bg-gray-800 rounded-xl overflow-hidden shadow-lg hover:scale-105 transition">
+          <img src="https://via.placeholder.com/600x400" alt="Projeto 1" class="w-full h-48 object-cover">
+          <div class="p-6 text-left">
+            <h3 class="text-xl font-semibold mb-2">Landing Page Startup</h3>
+            <p class="text-gray-400 text-sm mb-4">Landing page responsiva feita com TailwindCSS e integração de formulários.</p>
+            <a href="#" class="text-cyan-400 hover:underline text-sm font-semibold">Ver Projeto →</a>
+          </div>
+        </div>
+
+        <!-- Card -->
+        <div class="bg-gray-800 rounded-xl overflow-hidden shadow-lg hover:scale-105 transition">
+          <img src="https://via.placeholder.com/600x400" alt="Projeto 2" class="w-full h-48 object-cover">
+          <div class="p-6 text-left">
+            <h3 class="text-xl font-semibold mb-2">Dashboard Analytics</h3>
+            <p class="text-gray-400 text-sm mb-4">Dashboard com gráficos interativos usando Tailwind + Chart.js.</p>
+            <a href="#" class="text-cyan-400 hover:underline text-sm font-semibold">Ver Projeto →</a>
+          </div>
+        </div>
+
+        <!-- Card -->
+        <div class="bg-gray-800 rounded-xl overflow-hidden shadow-lg hover:scale-105 transition">
+          <img src="https://via.placeholder.com/600x400" alt="Projeto 3" class="w-full h-48 object-cover">
+          <div class="p-6 text-left">
+            <h3 class="text-xl font-semibold mb-2">Portfólio Pessoal</h3>
+            <p class="text-gray-400 text-sm mb-4">Site pessoal com tema dark, animações e UI futurista.</p>
+            <a href="#" class="text-cyan-400 hover:underline text-sm font-semibold">Ver Projeto →</a>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- Skills -->
+  <section id="skills" class="py-20 px-6 max-w-6xl mx-auto text-center">
+    <h2 class="text-3xl font-bold mb-12 text-cyan-400">Skills</h2>
+    <div class="grid grid-cols-2 md:grid-cols-4 gap-8 text-gray-300">
+      <div class="bg-gray-800 py-6 rounded-lg shadow-lg hover:shadow-cyan-500/20 transition">HTML</div>
+      <div class="bg-gray-800 py-6 rounded-lg shadow-lg hover:shadow-cyan-500/20 transition">CSS / Tailwind</div>
+      <div class="bg-gray-800 py-6 rounded-lg shadow-lg hover:shadow-cyan-500/20 transition">JavaScript</div>
+      <div class="bg-gray-800 py-6 rounded-lg shadow-lg hover:shadow-cyan-500/20 transition">Python / Flask</div>
+      <div class="bg-gray-800 py-6 rounded-lg shadow-lg hover:shadow-cyan-500/20 transition">Node.js</div>
+      <div class="bg-gray-800 py-6 rounded-lg shadow-lg hover:shadow-cyan-500/20 transition">Java / Spring Boot</div>
+      <div class="bg-gray-800 py-6 rounded-lg shadow-lg hover:shadow-cyan-500/20 transition">Git/GitHub</div>
+      <div class="bg-gray-800 py-6 rounded-lg shadow-lg hover:shadow-cyan-500/20 transition">MySQL / SQL</div>
+    </div>
+  </section>
+
+  <!-- Contato -->
+  <section id="contact" class="py-20 px-6 bg-gray-900 text-center">
+    <h2 class="text-3xl font-bold mb-8 text-cyan-400">Contato</h2>
+    <form class="max-w-2xl mx-auto grid gap-6">
+      <input type="text" placeholder="Seu Nome" class="w-full px-4 py-3 rounded-lg text-black">
+      <input type="email" placeholder="Seu Email" class="w-full px-4 py-3 rounded-lg text-black">
+      <textarea rows="5" placeholder="Sua Mensagem" class="w-full px-4 py-3 rounded-lg text-black"></textarea>
+      <button class="bg-cyan-500 hover:bg-cyan-400 text-white font-semibold px-6 py-3 rounded-lg shadow-lg shadow-cyan-500/30">
+        Enviar Mensagem
+      </button>
+    </form>
+  </section>
+
+  <!-- Footer -->
+  <footer class="bg-gray-950 py-6 text-center text-gray-500 text-sm">
+    ©️ 2024 Seu Nome - Todos os direitos reservados
+  </footer>
+
+</body>
+
+</html>
